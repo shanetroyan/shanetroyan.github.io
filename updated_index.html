@@ -1,0 +1,2256 @@
+<html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shane Troyan | Computer Science &amp; IT Systems Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --border-color: #26324d;
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --accent-blue: #38bdf8;
+      --accent-green: #10b981;
+      --accent-purple: #a78bfa;
+      --accent-gold: #d4af37;
+      --ally-plum: #650360;
+      --ally-violet: #c084fc;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--accent-blue);
+    }
+
+    .logo span {
+      color: var(--accent-green);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 1rem;
+      list-style: none;
+    }
+
+    nav a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent-blue);
+    }
+
+    .nav-social {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding-left: 1rem;
+      border-left: 1px solid var(--border-color);
+    }
+
+    .icon-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 0.38rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .icon-link:hover {
+      color: var(--text-primary);
+      background: var(--bg-card);
+      border-color: var(--border-color);
+    }
+
+    .icon-link.resume-pill {
+      color: var(--accent-green);
+      border-color: rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .icon-link.resume-pill:hover {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: var(--accent-green);
+    }
+
+    /* Layout Helpers */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 5.5rem 0;
+      border-bottom: 1px solid rgba(38, 50, 77, 0.4);
+    }
+
+    .section-header {
+      margin-bottom: 2.75rem;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent-green);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding-top: 9rem;
+      padding-bottom: 5.5rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--accent-green);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent-green);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.3; }
+      100% { opacity: 1; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.08rem;
+      margin-bottom: 2rem;
+      max-width: 540px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #0b0f19;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      border-color: var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-1px);
+    }
+
+    .hero-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: color 0.2s;
+    }
+
+    .hero-links a:hover {
+      color: var(--accent-blue);
+    }
+
+    /* Terminal Window */
+    .terminal {
+      background: #0d1322;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+    }
+
+    .terminal-header {
+      background: #161f33;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+
+    .terminal-title {
+      margin-left: 0.5rem;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+    }
+
+    .terminal-body {
+      padding: 1.5rem;
+      color: #d1d5db;
+    }
+
+    .cmd-line {
+      margin-bottom: 0.65rem;
+    }
+
+    .prompt {
+      color: var(--accent-green);
+    }
+
+    .cmd-output {
+      color: var(--text-secondary);
+      margin-bottom: 1.15rem;
+      padding-left: 0.75rem;
+      border-left: 2px solid var(--border-color);
+    }
+
+    .cmd-output a {
+      color: var(--accent-blue);
+      text-decoration: underline;
+    }
+
+    /* About Me, Education & Certifications Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .profile-intro {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      margin-bottom: 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.15rem 1.35rem;
+    }
+
+    .profile-avatar-ring {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-green), var(--accent-purple));
+      flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.2);
+    }
+
+    .profile-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #0d1322;
+      display: block;
+    }
+
+    .profile-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #0d1322;
+      color: var(--accent-blue);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.65rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-meta h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .profile-role {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent-green);
+      margin-top: 0.25rem;
+    }
+
+    .profile-location {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    .about-bio p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .about-bio strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .focus-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.4rem;
+      margin-top: 1.5rem;
+    }
+
+    .focus-box h4 {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-blue);
+      margin-bottom: 0.9rem;
+    }
+
+    .focus-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .focus-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--text-primary);
+    }
+
+    .focus-pill.ai {
+      background: rgba(167, 139, 250, 0.12);
+      border-color: rgba(167, 139, 250, 0.3);
+    }
+
+    .focus-pill.sec {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+
+    .focus-pill.bio {
+      background: rgba(212, 175, 55, 0.1);
+      border-color: rgba(212, 175, 55, 0.3);
+    }
+
+    .edu-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .stack-sublabel {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-blue);
+      margin-top: 0.35rem;
+    }
+
+    .edu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.35rem 1.45rem;
+      display: flex;
+      gap: 1.1rem;
+      align-items: flex-start;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .edu-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-gold);
+    }
+
+    .edu-card.occ:hover {
+      border-color: var(--accent-green);
+    }
+
+    .edu-card.cert-dw:hover {
+      border-color: #ff61f6;
+    }
+
+    .edu-card.cert-w3:hover {
+      border-color: #04aa6d;
+    }
+
+    .edu-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: #0d1322;
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .edu-details h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .edu-degree {
+      color: var(--accent-gold);
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-top: 0.2rem;
+    }
+
+    .edu-card.occ .edu-degree {
+      color: var(--accent-green);
+    }
+
+    .edu-card.cert-dw .edu-degree {
+      color: #ff61f6;
+    }
+
+    .edu-card.cert-w3 .edu-degree {
+      color: #34d399;
+    }
+
+    .edu-meta {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-top: 0.32rem;
+    }
+
+    /* Relevant Courses (Completed) Section */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .course-group-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.65rem;
+      transition: border-color 0.2s;
+    }
+
+    .course-group-card:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .course-group-card.stem:hover {
+      border-color: var(--accent-purple);
+    }
+
+    .course-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .course-group-header h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .completed-pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--accent-green);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .course-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.7rem;
+    }
+
+    .course-item {
+      background: rgba(11, 15, 25, 0.55);
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 0.68rem 0.88rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .course-item:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-1px);
+    }
+
+    .course-check {
+      color: var(--accent-green);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    .course-title {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    /* Programming Languages Logo Grid */
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .lang-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.35rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .lang-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-blue);
+      background: #1b263e;
+    }
+
+    .lang-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: rgba(11, 15, 25, 0.65);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .lang-info h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .lang-info span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    /* Dual-Domain Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.65rem;
+      transition: border-color 0.2s;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .skill-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .skill-card p {
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent-blue);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.24rem 0.58rem;
+      border-radius: 6px;
+    }
+
+    .tag.it {
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--accent-green);
+      border-color: rgba(16, 185, 129, 0.2);
+    }
+
+    .tag.desktop {
+      background: rgba(167, 139, 250, 0.12);
+      color: var(--accent-purple);
+      border-color: rgba(167, 139, 250, 0.25);
+    }
+
+    .tag.design {
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--accent-gold);
+      border-color: rgba(212, 175, 55, 0.28);
+    }
+
+    .tag.ps {
+      background: rgba(49, 168, 255, 0.12);
+      color: #31a8ff;
+      border-color: rgba(49, 168, 255, 0.3);
+    }
+
+    .tag.ai-adobe {
+      background: rgba(255, 154, 0, 0.12);
+      color: #ff9a00;
+      border-color: rgba(255, 154, 0, 0.3);
+    }
+
+    .tag.dw {
+      background: rgba(255, 97, 246, 0.12);
+      color: #ff61f6;
+      border-color: rgba(255, 97, 246, 0.3);
+    }
+
+    .tag.office {
+      background: rgba(234, 62, 35, 0.12);
+      color: #ff6b4a;
+      border-color: rgba(234, 62, 35, 0.3);
+    }
+
+    /* Brand App Logos Strip inside Design & Productivity Card */
+    .suite-logos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .suite-badge {
+      background: rgba(11, 15, 25, 0.65);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.65rem 0.45rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.4rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .suite-badge:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-blue);
+    }
+
+    .suite-badge span {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    /* Filterable Projects */
+    .filter-bar {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-blue);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-category {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-purple);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .project-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-links {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      gap: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .project-links a {
+      color: var(--accent-blue);
+    }
+
+    .project-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* GitHub Banner Below Projects */
+    .projects-github-footer {
+      margin-top: 2.25rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .github-cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.85rem 1.5rem;
+      border-radius: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .github-cta-link:hover {
+      border-color: var(--accent-blue);
+      background: #1b263e;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.14);
+    }
+
+    .github-cta-link svg {
+      color: var(--accent-blue);
+      flex-shrink: 0;
+    }
+
+    .github-cta-link span {
+      color: var(--accent-blue);
+    }
+
+    /* Experience & Employment Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+      border-left: 2px solid var(--border-color);
+      padding-left: 1.75rem;
+      margin-left: 0.5rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      transition: border-color 0.2s;
+    }
+
+    .timeline-item:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .timeline-item.current {
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .timeline-item.ally {
+      border-color: rgba(192, 132, 252, 0.35);
+    }
+
+    .timeline-item.ally:hover {
+      border-color: #c084fc;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.22rem;
+      top: 1.65rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      border: 3px solid var(--bg-primary);
+    }
+
+    .timeline-item.current::before {
+      background: var(--accent-green);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+    }
+
+    .timeline-item.ally::before {
+      background: #9c27b0;
+      box-shadow: 0 0 0 4px rgba(156, 39, 176, 0.22);
+    }
+
+    .timeline-header {
+      display: flex;
+      gap: 1.1rem;
+      align-items: flex-start;
+      margin-bottom: 0.85rem;
+    }
+
+    .company-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 11px;
+      background: #0d1322;
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .company-logo.ally-brand {
+      background: #300842;
+      border-color: rgba(192, 132, 252, 0.45);
+    }
+
+    .timeline-header-content {
+      flex: 1;
+    }
+
+    .timeline-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent-green);
+    }
+
+    .current-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--accent-green);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .ally-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(101, 3, 96, 0.35);
+      border: 1px solid rgba(192, 132, 252, 0.4);
+      color: #e9d5ff;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.18rem;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .timeline-company {
+      color: var(--accent-blue);
+      font-size: 0.93rem;
+      font-weight: 500;
+      margin-top: 0.15rem;
+    }
+
+    .timeline-item.ally .timeline-company {
+      color: #d8b4fe;
+    }
+
+    .timeline-company span {
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .timeline-item ul {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .timeline-item strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .certs-bar {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .cert-badge {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .cert-badge span {
+      display: block;
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+    }
+
+    .cert-mini-logos {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.45rem;
+    }
+
+    /* Hobbies Section */
+    .hobbies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .hobby-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.65rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .hobby-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-blue);
+    }
+
+    .hobby-card.outdoors:hover {
+      border-color: var(--accent-green);
+    }
+
+    .hobby-card.scifi:hover {
+      border-color: var(--accent-purple);
+    }
+
+    .hobby-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 11px;
+      background: rgba(11, 15, 25, 0.7);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.1rem;
+    }
+
+    .hobby-card h3 {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .hobby-card p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    /* Contact Section */
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 3rem 2rem;
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .contact-box h2 {
+      font-size: 1.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-box p {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    footer a {
+      color: var(--accent-blue);
+    }
+
+    @media (max-width: 1024px) {
+      .hero,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding-top: 7.5rem;
+      }
+      nav ul {
+        display: none;
+      }
+      .nav-social {
+        border-left: none;
+        padding-left: 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .profile-intro {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">~/shane-troyan<span>$</span></a>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#languages">Languages</a></li>
+          <li><a href="#skills">Stack &amp; IT</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Employment</a></li>
+          <li><a href="#hobbies">Hobbies</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-social">
+          <a target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="GitHub" href="https://github.com/shanetroyan">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>
+            GitHub
+          </a>
+          <a href="https://linkedin.com/in/shane-troyan" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
+            LinkedIn
+          </a>
+          <a href="./resume.pdf" target="_blank" rel="noopener noreferrer" class="icon-link resume-pill" aria-label="Resume PDF">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            Resume
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div>
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          Computer Systems Associate @ GTA Business Systems • OU CS Major
+        </div>
+        <h1>Building resilient software &amp; <span>intelligent systems.</span></h1>
+        <p>
+          Computer Science major at Oakland University with an Associate's Degree in Technological Sciences from Oakland Community College—bringing hands-on experience in IT systems administration, business systems development, graphic design, and emerging specializations in Robotics, AI, Cybersecurity, and Bioinformatics.
+        </p>
+        <div class="btn-group">
+          <a href="#experience" class="btn btn-primary">View Employment &amp; Skills</a>
+          <a href="./resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Download Resume (PDF)
+          </a>
+        </div>
+
+        <div class="hero-links">
+          <a target="_blank" rel="noopener noreferrer" href="https://github.com/shanetroyan">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>
+            github.com/shanetroyan
+          </a>
+          <span>•</span>
+          <a href="https://linkedin.com/in/shane-troyan" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
+            linkedin.com/in/shane-troyan
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive-style System Status Terminal -->
+      <div class="terminal">
+        <div class="terminal-header">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+          <span class="terminal-title">shane@oakland-cs</span>
+        </div>
+        <div class="terminal-body">
+          <div class="cmd-line"><span class="prompt">shane@ou-cs:~$</span> cat /etc/current-role</div>
+          <div class="cmd-output">
+            Computer Systems Associate @ GTA Business Systems (Lapeer, MI)<br>
+            B.S. Computer Science @ Oakland University (Rochester, MI)
+          </div>
+
+          <div class="cmd-line"><span class="prompt">shane@ou-cs:~$</span> echo $SPECIALIZATIONS</div>
+          <div class="cmd-output">
+            Robotics | Cybersecurity | Artificial Intelligence | Bioinformatics
+          </div>
+
+          <div class="cmd-line"><span class="prompt">shane@ou-cs:~$</span> ls -l ~/links/</div>
+          <div class="cmd-output">
+            lrwxrwxrwx <a href="./resume.pdf" target="_blank" rel="noopener noreferrer">resume.pdf</a> → /docs/Shane_Troyan_Resume.pdf<br>
+            lrwxrwxrwx <a href="https://github.com/shanetroyan" target="_blank" rel="noopener noreferrer">github</a> → https://github.com/shanetroyan<br>
+            lrwxrwxrwx <a href="https://linkedin.com/in/shane-troyan" target="_blank" rel="noopener noreferrer">linkedin</a> → https://linkedin.com/in/shane-troyan
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me, Education & Certifications Section -->
+    <section id="about">
+      <div class="section-header">
+        <span class="section-tag">01 // Background, Education &amp; Credentials</span>
+        <h2 class="section-title">About Me</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-bio">
+          <!-- Profile Picture Card -->
+          <div class="profile-intro">
+            <div class="profile-avatar-ring">
+              <img src="/images/profile_picture.jpg" alt="Shane Troyan" class="profile-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="profile-fallback" aria-hidden="true">ST</div>
+            </div>
+            <div class="profile-meta">
+              <h3>Shane Troyan</h3>
+              <div class="profile-role">Computer Science Major &amp; IT Systems Associate</div>
+              <div class="profile-location">Metro Detroit / Rochester, Michigan</div>
+            </div>
+          </div>
+
+          <p>
+            I am a <strong>Computer Science major</strong> attending <strong>Oakland University</strong> in Rochester, Michigan, building upon a strong technical foundation earned through my <strong>Associate's Degree in Technological Sciences</strong> at <strong>Oakland Community College</strong> in Auburn Hills, Michigan.
+          </p>
+          <p>
+            Currently serving as a <strong>Computer Systems Associate</strong> at <strong>GTA Business Systems</strong> in Lapeer, MI (with past experience at <strong>Ally Financial Inc</strong>, <strong>CompTech Services LLC</strong>, and <strong>MaxTech Support</strong>), my background spans hands-on IT systems administration, software development across enterprise, web, desktop, and simulation environments, as well as <strong>graphic design</strong> using <strong>Adobe Photoshop</strong> and <strong>Adobe Illustrator</strong> and proficiency across the <strong>Microsoft Office</strong> suite.
+          </p>
+          <p>
+            As I advance my computer science studies, I am focused on specializing at the intersection of intelligent automation, secure systems, and computational science.
+          </p>
+
+          <div class="focus-box">
+            <h4>Target Specializations &amp; Research Interests</h4>
+            <div class="focus-tags">
+              <span class="focus-pill">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="16" x2="8" y2="16"></line><line x1="16" y1="16" x2="16" y2="16"></line></svg>
+                Robotics
+              </span>
+              <span class="focus-pill sec">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                Cybersecurity
+              </span>
+              <span class="focus-pill ai">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v2h2a4 4 0 0 1 0 8h-2v2a4 4 0 0 1-8 0v-2H6a4 4 0 0 1 0-8h2V6a4 4 0 0 1 4-4z"></path></svg>
+                Artificial Intelligence
+              </span>
+              <span class="focus-pill bio">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c6.667-6 13.333 0 20-6"></path><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"></path><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"></path><path d="m17 6-2.5-2.5"></path><path d="m14 8-1-1"></path><path d="m7 18 2.5 2.5"></path><path d="m3.5 14.5.5.5"></path><path d="m20 9 .5.5"></path><path d="m6.5 12.5 1 1"></path><path d="m16.5 10.5 1 1"></path><path d="m10 16 1.5 1.5"></path></svg>
+                Bioinformatics (Exploring)
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education & Certifications Stack -->
+        <div class="edu-stack">
+          <div class="stack-sublabel">Academic Degrees</div>
+
+          <!-- Oakland University -->
+          <div class="edu-card">
+            <div class="edu-logo" aria-label="Oakland University Logo">
+              <svg width="38" height="38" viewBox="0 0 48 48" fill="none">
+                <path d="M24 4L40 10V23C40 33.5 33.1 41.2 24 44C14.9 41.2 8 33.5 8 23V10L24 4Z" fill="#1A1A1A" stroke="#D4AF37" stroke-width="2.2"></path>
+                <path d="M24 8L36 12.6V22.8C36 31.1 30.8 37.3 24 39.8C17.2 37.3 12 31.1 12 22.8V12.6L24 8Z" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="1"></path>
+                <text x="24" y="28" text-anchor="middle" fill="#D4AF37" font-family="Inter, sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.5">OU</text>
+              </svg>
+            </div>
+            <div class="edu-details">
+              <h3>Oakland University</h3>
+              <div class="edu-degree">B.S. in Computer Science (In Progress)</div>
+              <div class="edu-meta">Rochester, MI • School of Engineering and Computer Science</div>
+            </div>
+          </div>
+
+          <!-- Oakland Community College -->
+          <div class="edu-card occ">
+            <div class="edu-logo" aria-label="Oakland Community College Logo">
+              <svg width="38" height="38" viewBox="0 0 48 48" fill="none">
+                <rect x="6" y="6" width="36" height="36" rx="9" fill="#062C22" stroke="#10B981" stroke-width="2.2"></rect>
+                <circle cx="24" cy="24" r="13.5" stroke="#10B981" stroke-opacity="0.35" stroke-width="1"></circle>
+                <text x="24" y="27.5" text-anchor="middle" fill="#10B981" font-family="Inter, sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.4">OCC</text>
+              </svg>
+            </div>
+            <div class="edu-details">
+              <h3>Oakland Community College</h3>
+              <div class="edu-degree">Associate's Degree in Technological Sciences</div>
+              <div class="edu-meta">Auburn Hills, MI • Completed Degree</div>
+            </div>
+          </div>
+
+          <div class="stack-sublabel">Certifications</div>
+
+          <!-- Certified SQL Developer by W3Schools -->
+          <div class="edu-card cert-w3">
+            <div class="edu-logo" aria-label="W3Schools Certified SQL Developer Logo">
+              <svg width="38" height="38" viewBox="0 0 48 48" fill="none">
+                <rect x="5" y="5" width="38" height="38" rx="9" fill="#052E1F" stroke="#04AA6D" stroke-width="2.2"></rect>
+                <text x="24" y="22.5" text-anchor="middle" fill="#34D399" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11">SQL</text>
+                <text x="24" y="34" text-anchor="middle" fill="#A7F3D0" font-family="Inter, sans-serif" font-weight="700" font-size="8.5">W3Schools</text>
+              </svg>
+            </div>
+            <div class="edu-details">
+              <h3>Certified SQL Developer</h3>
+              <div class="edu-degree">W3Schools Certification</div>
+              <div class="edu-meta">Relational Databases • Queries, Joins, DDL/DML &amp; Views</div>
+            </div>
+          </div>
+
+          <!-- Adobe Dreamweaver CS6 Certification -->
+          <div class="edu-card cert-dw">
+            <div class="edu-logo" aria-label="Adobe Dreamweaver CS6 Logo">
+              <svg width="38" height="38" viewBox="0 0 48 48" fill="none">
+                <rect x="5" y="5" width="38" height="38" rx="9" fill="#2A0826" stroke="#FF61F6" stroke-width="2.2"></rect>
+                <text x="24" y="29" text-anchor="middle" fill="#FF61F6" font-family="Inter, sans-serif" font-weight="800" font-size="16" letter-spacing="-0.4">Dw</text>
+              </svg>
+            </div>
+            <div class="edu-details">
+              <h3>Adobe Certified Associate: Dreamweaver CS6</h3>
+              <div class="edu-degree">Web Communication Using Adobe Dreamweaver CS6</div>
+              <div class="edu-meta">Adobe / Certiport • Site Architecture, HTML/CSS &amp; Web Authoring</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Relevant Courses (Completed) Section -->
+    <section id="courses">
+      <div class="section-header">
+        <span class="section-tag">02 // Academic Coursework</span>
+        <h2 class="section-title">Relevant Courses (Completed)</h2>
+      </div>
+
+      <div class="courses-grid">
+        <!-- Computer Science & Engineering -->
+        <div class="course-group-card">
+          <div class="course-group-header">
+            <h3>Computer Science &amp; Engineering</h3>
+            <span class="completed-pill">Completed</span>
+          </div>
+          <ul class="course-list">
+            <li class="course-item">
+              <span class="course-check" aria-hidden="true">✓</span>
+              <span class="course-title">Intro to C Programming &amp; UNIX</span>
+            </li>
+            <li class="course-item">
+              <span class="course-check" aria-hidden="true">✓</span>
+              <span class="course-title">Objective Oriented Programming (OOP) - Java I</span>
+            </li>
+            <li class="course-item">
+              <span class="course-check" aria-hidden="true">✓</span>
+              <span class="course-title">Data Structures</span>
+            </li>
+            <li class="course-item">
+              <span class="course-check" aria-hidden="true">✓</span>
+              <span class="course-title">Computer Organization</span>
+            </li>
+            <li class="course-item">
+              <span class="course-check" aria-hidden="true">✓</span>
+              <span class="course-title">Database Design &amp; Implementation</span>
+            </li>
+            <li class="course-item">
+              <span class="course-check" aria-hidden="true">✓</span>
+              <span class="course-title">Intro to Electrical &amp; Computer Engineering</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Mathematics & Physics -->
+        <div class="course-group-card stem">
+          <div class="course-group-header">
+            <h3>Mathematics &amp; Physics</h3>
+            <span class="completed-pill">Completed</span>
+          </div>
+          <ul class="course-list">
+            <li class="course-item">
+              <span class="course-check" aria-hidden="true">✓</span>
+              <span class="course-title">Discrete Mathematics</span>
+            </li>
+            <li class="course-item">
+              <span class="course-check" aria-hidden="true">✓</span>
+              <span class="course-title">Calculus I</span>
+            </li>
+            <li class="course-item">
+              <span class="course-check" aria-hidden="true">✓</span>
+              <span class="course-title">Calculus II</span>
+            </li>
+            <li class="course-item">
+              <span class="course-check" aria-hidden="true">✓</span>
+              <span class="course-title">Linear Algebra</span>
+            </li>
+            <li class="course-item">
+              <span class="course-check" aria-hidden="true">✓</span>
+              <span class="course-title">Physics I</span>
+            </li>
+            <li class="course-item">
+              <span class="course-check" aria-hidden="true">✓</span>
+              <span class="course-title">Physics II</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programming Languages & UI Frameworks -->
+    <section id="languages">
+      <div class="section-header">
+        <span class="section-tag">03 // Core Languages &amp; Runtimes</span>
+        <h2 class="section-title">Programming Languages &amp; Frameworks</h2>
+      </div>
+
+      <div class="lang-grid">
+        <!-- Python -->
+        <div class="lang-card">
+          <div class="lang-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M11.9 2C7.8 2 8.1 3.8 8.1 3.8V5.7H12V6.3H6.5C6.5 6.3 3.9 6 3.9 10.1C3.9 14.2 6.2 14 6.2 14H7.6V12.1C7.6 12.1 7.5 9.8 9.9 9.8H13.8C13.8 9.8 16 9.8 16 7.7V4.1C16 4.1 16.3 2 11.9 2ZM9.7 3.2C10.1 3.2 10.5 3.5 10.5 4C10.5 4.4 10.1 4.8 9.7 4.8C9.3 4.8 8.9 4.4 8.9 4C8.9 3.5 9.3 3.2 9.7 3.2Z" fill="#3776AB"></path>
+              <path d="M12.1 22C16.2 22 15.9 20.2 15.9 20.2V18.3H12V17.7H17.5C17.5 17.7 20.1 18 20.1 13.9C20.1 9.8 17.8 10 17.8 10H16.4V11.9C16.4 11.9 16.5 14.2 14.1 14.2H10.2C10.2 14.2 8 14.2 8 16.3V19.9C8 19.9 7.7 22 12.1 22ZM14.3 20.8C13.9 20.8 13.5 20.5 13.5 20C13.5 19.6 13.9 19.2 14.3 19.2C14.7 19.2 15.1 19.6 15.1 20C15.1 20.5 14.7 20.8 14.3 20.8Z" fill="#FFD43B"></path>
+            </svg>
+          </div>
+          <div class="lang-info">
+            <h3>Python</h3>
+            <span>AI, Scripting &amp; Automation</span>
+          </div>
+        </div>
+
+        <!-- Java -->
+        <div class="lang-card">
+          <div class="lang-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M9.5 17.2C8.3 17.5 10.2 18.2 12.8 18C14.7 17.9 15.8 17.5 15.8 17.5C15.8 17.5 16.2 17.8 16.8 18C13.1 19.6 5.6 17.9 9.5 17.2Z" fill="#5382A1"></path>
+              <path d="M9.1 15.1C7.8 15.5 9.9 16.3 13.4 16C15.1 15.8 16.1 15.5 16.1 15.5C16.1 15.5 16.4 15.8 17 16C12.7 17.3 5.9 16.1 9.1 15.1Z" fill="#5382A1"></path>
+              <path d="M13.2 11.4C14.4 12.8 12.9 14 12.9 14C12.9 14 15.9 12.5 14.5 10.6C13.2 8.8 12.2 7.9 15.5 4.8C15.5 4.8 9.8 6.2 12.5 9.4C13.2 10.2 13.2 11.4 13.2 11.4Z" fill="#E76F00"></path>
+              <path d="M18.6 18.8C18.6 18.8 19.3 19.4 17.8 19.8C15 20.6 6.2 20.9 3.8 19.8C2.9 19.4 4.6 18.9 5.1 18.8C5.6 18.7 5.9 18.7 5.9 18.7C5 18.1 0.1 19.9 3.4 20.4C12.5 21.9 20 19.7 18.6 18.8Z" fill="#5382A1"></path>
+              <path d="M11.6 3C11.6 3 14.7 6.1 8.7 10.8C7.1 12.1 8.3 13.3 9.7 14.4C8.4 13.2 7.5 12.2 9.1 10.9C11.5 9 13.6 7.8 11.6 3Z" fill="#E76F00"></path>
+            </svg>
+          </div>
+          <div class="lang-info">
+            <h3>Java</h3>
+            <span>OOP &amp; Backend Systems</span>
+          </div>
+        </div>
+
+        <!-- JavaScript -->
+        <div class="lang-card">
+          <div class="lang-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="2" width="20" height="20" rx="3" fill="#F7DF1E"></rect>
+              <path d="M10.4 17.6C10.4 18.9 9.6 19.6 8.3 19.6C7.2 19.6 6.5 19 6.1 18.2L7.4 17.4C7.6 17.8 7.9 18.1 8.3 18.1C8.8 18.1 9 17.8 9 17.3V12.5H10.4V17.6ZM14.6 19.6C13.2 19.6 12.2 18.9 11.7 18L13 17.2C13.4 17.8 13.9 18.2 14.7 18.2C15.4 18.2 15.8 17.9 15.8 17.4C15.8 16.9 15.4 16.7 14.4 16.3L13.9 16.1C12.6 15.5 12 14.8 12 13.6C12 12.4 12.9 11.5 14.4 11.5C15.5 11.5 16.3 11.9 16.8 12.8L15.5 13.6C15.2 13.1 14.9 12.9 14.4 12.9C13.9 12.9 13.6 13.2 13.6 13.6C13.6 14.1 13.9 14.3 14.8 14.7L15.3 14.9C16.8 15.5 17.4 16.2 17.4 17.4C17.4 18.8 16.3 19.6 14.6 19.6Z" fill="#0B0F19"></path>
+            </svg>
+          </div>
+          <div class="lang-info">
+            <h3>JavaScript</h3>
+            <span>ES6+ &amp; Dynamic Web UI</span>
+          </div>
+        </div>
+
+        <!-- Node.js -->
+        <div class="lang-card">
+          <div class="lang-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L20.66 7V17L12 22L3.34 17V7L12 2Z" fill="#5FA04E" fill-opacity="0.2" stroke="#5FA04E" stroke-width="1.75"></path>
+              <text x="12" y="14.5" text-anchor="middle" fill="#68A063" font-family="JetBrains Mono, monospace" font-weight="700" font-size="7.5">JS</text>
+            </svg>
+          </div>
+          <div class="lang-info">
+            <h3>Node.js</h3>
+            <span>Server Runtime &amp; APIs</span>
+          </div>
+        </div>
+
+        <!-- Visual Basic -->
+        <div class="lang-card">
+          <div class="lang-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <rect x="2.5" y="3.5" width="19" height="17" rx="3" fill="#0078D4" fill-opacity="0.2" stroke="#38BDF8" stroke-width="1.6"></rect>
+              <text x="12" y="15" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-weight="700" font-size="8.5">VB</text>
+            </svg>
+          </div>
+          <div class="lang-info">
+            <h3>Visual Basic</h3>
+            <span>.NET &amp; Office Automation</span>
+          </div>
+        </div>
+
+        <!-- WinForms -->
+        <div class="lang-card">
+          <div class="lang-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <rect x="2.5" y="3.5" width="19" height="17" rx="2.5" stroke="#A78BFA" stroke-width="1.7"></rect>
+              <line x1="2.5" y1="8" x2="21.5" y2="8" stroke="#A78BFA" stroke-width="1.5"></line>
+              <circle cx="5.5" cy="5.8" r="0.9" fill="#EF4444"></circle>
+              <circle cx="8.2" cy="5.8" r="0.9" fill="#F59E0B"></circle>
+              <circle cx="10.9" cy="5.8" r="0.9" fill="#10B981"></circle>
+              <rect x="5.5" y="11" width="6" height="6.5" rx="1" fill="#A78BFA" fill-opacity="0.25" stroke="#A78BFA" stroke-width="1.2"></rect>
+              <line x1="13.5" y1="12" x2="18.5" y2="12" stroke="#A78BFA" stroke-width="1.4" stroke-linecap="round"></line>
+              <line x1="13.5" y1="15" x2="18.5" y2="15" stroke="#A78BFA" stroke-width="1.4" stroke-linecap="round"></line>
+            </svg>
+          </div>
+          <div class="lang-info">
+            <h3>WinForms</h3>
+            <span>Windows Desktop GUIs</span>
+          </div>
+        </div>
+
+        <!-- C# -->
+        <div class="lang-card">
+          <div class="lang-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L20.66 7V17L12 22L3.34 17V7L12 2Z" fill="#9B4F96" fill-opacity="0.25" stroke="#C084FC" stroke-width="1.75"></path>
+              <text x="12" y="14.8" text-anchor="middle" fill="#E9D5FF" font-family="JetBrains Mono, monospace" font-weight="700" font-size="8.5">C#</text>
+            </svg>
+          </div>
+          <div class="lang-info">
+            <h3>C#</h3>
+            <span>.NET, Desktop &amp; Unity</span>
+          </div>
+        </div>
+
+        <!-- C -->
+        <div class="lang-card">
+          <div class="lang-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L20.66 7V17L12 22L3.34 17V7L12 2Z" fill="#00599C" fill-opacity="0.3" stroke="#60A5FA" stroke-width="1.75"></path>
+              <text x="12" y="15" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono, monospace" font-weight="700" font-size="9.5">C</text>
+            </svg>
+          </div>
+          <div class="lang-info">
+            <h3>C</h3>
+            <span>Embedded &amp; Systems Logic</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-Domain Skills -->
+    <section id="skills">
+      <div class="section-header">
+        <span class="section-tag">04 // Technical Architecture, Design &amp; Support</span>
+        <h2 class="section-title">Software Engineering, Design &amp; IT Stack</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Web &amp; Database Engineering</h3>
+          <p>Building responsive full-stack web applications, RESTful endpoints, and normalized relational databases.</p>
+          <div class="tags">
+            <span class="tag">PHP</span>
+            <span class="tag">JavaScript (ES6+)</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">HTML5 / CSS3</span>
+            <span class="tag">Prepared SQL</span>
+            <span class="tag dw">Dreamweaver CS6</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Desktop, .NET &amp; Game Dev</h3>
+          <p>Developing data-driven Windows desktop applications and real-time interactive simulations.</p>
+          <div class="tags">
+            <span class="tag desktop">C#</span>
+            <span class="tag desktop">Visual Basic</span>
+            <span class="tag desktop">WinForms (.NET)</span>
+            <span class="tag desktop">Unity Engine</span>
+            <span class="tag desktop">Java &amp; C</span>
+            <span class="tag desktop">OOP Architecture</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Graphic Design &amp; Productivity</h3>
+          <p>Creating raster/vector visual assets, UI graphics, and technical business documentation.</p>
+
+          <!-- Brand Logo Badges for Photoshop, Illustrator, and Microsoft Office -->
+          <div class="suite-logos">
+            <!-- Adobe Photoshop Logo -->
+            <div class="suite-badge">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-label="Adobe Photoshop Logo">
+                <rect x="2" y="2" width="32" height="32" rx="7" fill="#001E36" stroke="#31A8FF" stroke-width="1.8"></rect>
+                <text x="18" y="23" text-anchor="middle" fill="#31A8FF" font-family="Inter, sans-serif" font-weight="800" font-size="14" letter-spacing="-0.4">Ps</text>
+              </svg>
+              <span>Photoshop</span>
+            </div>
+
+            <!-- Adobe Illustrator Logo -->
+            <div class="suite-badge">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-label="Adobe Illustrator Logo">
+                <rect x="2" y="2" width="32" height="32" rx="7" fill="#330000" stroke="#FF9A00" stroke-width="1.8"></rect>
+                <text x="18" y="23" text-anchor="middle" fill="#FF9A00" font-family="Inter, sans-serif" font-weight="800" font-size="14" letter-spacing="-0.4">Ai</text>
+              </svg>
+              <span>Illustrator</span>
+            </div>
+
+            <!-- Microsoft Office Logo -->
+            <div class="suite-badge">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-label="Microsoft Office Logo">
+                <rect x="2" y="2" width="32" height="32" rx="7" fill="#2A0E0A" stroke="#EA3E23" stroke-width="1.6"></rect>
+                <path d="M21.5 7.5L11 11.4V24.2L15.2 22.7V13.4L21.5 11.7V25.1L11 24.2L21.5 28.5L26.5 27V9L21.5 7.5Z" fill="#EA3E23"></path>
+              </svg>
+              <span>MS Office</span>
+            </div>
+          </div>
+
+          <div class="tags">
+            <span class="tag ps">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="1.5" y="1.5" width="21" height="21" rx="4.5" fill="#001E36" stroke="#31A8FF" stroke-width="1.8"></rect><text x="12" y="15.5" text-anchor="middle" fill="#31A8FF" font-family="Inter, sans-serif" font-weight="800" font-size="9.5">Ps</text></svg>
+              Adobe Photoshop
+            </span>
+            <span class="tag ai-adobe">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="1.5" y="1.5" width="21" height="21" rx="4.5" fill="#330000" stroke="#FF9A00" stroke-width="1.8"></rect><text x="12" y="15.5" text-anchor="middle" fill="#FF9A00" font-family="Inter, sans-serif" font-weight="800" font-size="9.5">Ai</text></svg>
+              Adobe Illustrator
+            </span>
+            <span class="tag dw">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="1.5" y="1.5" width="21" height="21" rx="4.5" fill="#2A0826" stroke="#FF61F6" stroke-width="1.8"></rect><text x="12" y="15.5" text-anchor="middle" fill="#FF61F6" font-family="Inter, sans-serif" font-weight="800" font-size="9">Dw</text></svg>
+              Dreamweaver CS6
+            </span>
+            <span class="tag office">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M14.5 3.5L6.5 6.4V17.2L9.8 16V8L14.5 6.7V18L6.5 17.2L14.5 20.5L18.5 19.3V4.7L14.5 3.5Z" fill="#EA3E23"></path></svg>
+              Microsoft Office
+            </span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Networking &amp; File Protocols</h3>
+          <p>Configuring remote access, router NAT rules, cross-platform network shares, and client-server transfers.</p>
+          <div class="tags">
+            <span class="tag it">Remote Desktop (RDP)</span>
+            <span class="tag it">Samba (SMB)</span>
+            <span class="tag it">FTP / SFTP</span>
+            <span class="tag it">Port Forwarding</span>
+            <span class="tag it">Port Triggering</span>
+            <span class="tag it">TCP/IP &amp; DNS</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Cloud, Mail &amp; Endpoint Recovery</h3>
+          <p>Managing multi-platform cloud sync, mail client troubleshooting, malware remediation, and disk imaging.</p>
+          <div class="tags">
+            <span class="tag it">Microsoft OneDrive</span>
+            <span class="tag it">Google Drive</span>
+            <span class="tag it">iCloud Storage</span>
+            <span class="tag it">Outlook Sync</span>
+            <span class="tag it">POP3 / IMAP Filtering</span>
+            <span class="tag it">Virus &amp; Malware Removal</span>
+            <span class="tag it">Disk Cloning &amp; Backup</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <div class="section-header">
+        <span class="section-tag">05 // Deployments &amp; Repositories</span>
+        <h2 class="section-title">Featured Projects</h2>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Projects (6)</button>
+        <button class="filter-btn" data-filter="web">Full-Stack Web</button>
+        <button class="filter-btn" data-filter="desktop">C# / WinForms / Unity</button>
+        <button class="filter-btn" data-filter="it">IT &amp; Networking</button>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1: Chat Communication Web App Demo -->
+        <article class="project-card" data-category="web">
+          <div>
+            <div class="project-category">Full-Stack Web Application</div>
+            <h3>Chat Communication Web App Demo</h3>
+            <p>
+              Web application for sending and receiving chat messages, built with an ASP.NET and C# backend paired with interactive client-side JavaScript messaging updates.
+            </p>
+            <div class="tags">
+              <span class="tag">ASP.NET</span>
+              <span class="tag desktop">C#</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">HTML / CSS</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/shanetroyan" target="_blank" rel="noopener noreferrer">GitHub Profile →</a>
+          </div>
+        </article>
+
+        <!-- Project 2: To-Do List (MySQL, PHP, JS) -->
+        <article class="project-card" data-category="web">
+          <div>
+            <div class="project-category">Full-Stack Web Application</div>
+            <h3>To Do List (In Progress)</h3>
+            <p>
+              Dynamic task management web application featuring asynchronous CRUD operations, priority filtering, due-date tracking, and persistent storage using prepared SQL statements to prevent injection.
+            </p>
+            <div class="tags">
+              <span class="tag">PHP</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">JavaScript (Fetch API)</span>
+              <span class="tag">HTML / CSS</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/shanetroyan" target="_blank" rel="noopener noreferrer">GitHub Profile →</a>
+          </div>
+        </article>
+
+        <!-- Project 3: Work Order Application (WinForms) -->
+        <article class="project-card" data-category="desktop">
+          <div>
+            <div class="project-category">Desktop &amp; IT Operations Tool</div>
+            <h3>Work Order Application</h3>
+            <p>
+              Windows desktop application for technicians to track work orders and generate certificates for calibrations.
+            </p>
+            <div class="tags">
+              <span class="tag desktop">WinForms</span>
+              <span class="tag desktop">.NET</span>
+              <span class="tag">SQL Database</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/shanetroyan" target="_blank" rel="noopener noreferrer">GitHub Profile →</a>
+          </div>
+        </article>
+
+        <!-- Project 4: GrizzDefense (Unity & C#) -->
+        <article class="project-card" data-category="desktop">
+          <div>
+            <div class="project-category">Game Development &amp; Simulation</div>
+            <h3>GrizzDefense</h3>
+            <p>
+              Tower defense game built in Unity featuring wave-spawning state machines, turret targeting AI, resource economy balancing, upgrade trees, and custom UI HUD controllers.
+            </p>
+            <div class="tags">
+              <span class="tag desktop">Unity</span>
+              <span class="tag desktop">C#</span>
+              <span class="tag desktop">Game AI / Pathfinding</span>
+              <span class="tag desktop">Physics &amp; UI</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/shanetroyan" target="_blank" rel="noopener noreferrer">GitHub Profile →</a>
+          </div>
+        </article>
+
+        <!-- Project 5: File Sharing & Remote Network Lab -->
+        <article class="project-card" data-category="it">
+          <div>
+            <div class="project-category">Networking &amp; File Sharing Infrastructure</div>
+            <h3>Cross-Platform Samba &amp; Remote Access Lab</h3>
+            <p>
+              Configured heterogeneous Windows/Linux file sharing via Samba (SMB) and FTP, paired with Remote Desktop Connection (RDP) access and router Port Forwarding/Triggering rules.
+            </p>
+            <div class="tags">
+              <span class="tag it">Samba (SMB)</span>
+              <span class="tag it">FTP</span>
+              <span class="tag it">Remote Desktop (RDP)</span>
+              <span class="tag it">Port Forwarding</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/shanetroyan" target="_blank" rel="noopener noreferrer">GitHub Profile →</a>
+          </div>
+        </article>
+
+        <!-- Project 6: Endpoint Recovery & Backup SOPs -->
+        <article class="project-card" data-category="it">
+          <div>
+            <div class="project-category">Systems Maintenance &amp; Data Continuity</div>
+            <h3>Endpoint Remediation &amp; Disk Cloning Toolkit</h3>
+            <p>
+              Standardized diagnostic workflow for malware removal, full-disk OS cloning and backup recovery, Outlook OST/PST synchronization repairs, and cloud storage migration.
+            </p>
+            <div class="tags">
+              <span class="tag it">Disk Cloning</span>
+              <span class="tag it">Malware Removal</span>
+              <span class="tag it">Outlook Sync</span>
+              <span class="tag it">OneDrive / Google Drive</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/shanetroyan" target="_blank" rel="noopener noreferrer">GitHub Profile →</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- GitHub Logo Callout Below Projects -->
+      <div class="projects-github-footer">
+        <a href="https://github.com/shanetroyan" target="_blank" rel="noopener noreferrer" class="github-cta-link" aria-label="View Shane Troyan on GitHub">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path>
+          </svg>
+          Explore more repositories at <span>github.com/shanetroyan →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Employment History & Experience -->
+    <section id="experience">
+      <div class="section-header">
+        <span class="section-tag">06 // Career &amp; Employment Log</span>
+        <h2 class="section-title">Employment History</h2>
+      </div>
+
+      <div class="timeline">
+        <!-- Current Role: GTA Business Systems -->
+        <div class="timeline-item current">
+          <div class="timeline-header">
+            <div class="company-logo" aria-label="GTA Business Systems Logo">
+              <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+                <rect x="4" y="4" width="32" height="32" rx="8" fill="#062C22" stroke="#10B981" stroke-width="1.8"></rect>
+                <text x="20" y="24" text-anchor="middle" fill="#10B981" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11.5">GTA</text>
+              </svg>
+            </div>
+            <div class="timeline-header-content">
+              <div class="timeline-top">
+                <div class="timeline-date">December 2026 — Present</div>
+                <span class="current-pill">Current Role</span>
+              </div>
+              <h3>Computer Systems Associate</h3>
+              <div class="timeline-company">GTA Business Systems <span>• Lapeer, MI</span></div>
+            </div>
+          </div>
+          <ul>
+            <li>Administer and support business computer systems, workstation deployments, and network infrastructure for commercial clients.</li>
+            <li>Perform remote troubleshooting via <strong>Remote Desktop Connection (RDP)</strong>, network file share management (<strong>Samba/SMB</strong>, <strong>FTP</strong>), and router <strong>Port Forwarding / Triggering</strong> configurations.</li>
+            <li>Manage <strong>Microsoft Outlook synchronization procedures</strong>, <strong>POP3/IMAP filtering</strong>, and cloud storage platforms including <strong>Microsoft OneDrive</strong>, <strong>Google Drive</strong>, and <strong>iCloud Storage</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- Ally Financial Inc -->
+        <div class="timeline-item ally">
+          <div class="timeline-header">
+            <div class="company-logo ally-brand" aria-label="Ally Financial Inc Logo">
+              <svg width="38" height="38" viewBox="0 0 44 44" fill="none">
+                <rect x="3" y="3" width="38" height="38" rx="9" fill="#650360" stroke="#C084FC" stroke-width="1.5"></rect>
+                <text x="22" y="26.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="14" letter-spacing="-0.5">ally</text>
+              </svg>
+            </div>
+            <div class="timeline-header-content">
+              <div class="timeline-top">
+                <div class="timeline-date">June 2020 — August 2020</div>
+                <span class="ally-pill">FinTech Internship</span>
+              </div>
+              <h3>Business Systems Developer Intern</h3>
+              <div class="timeline-company">Ally Financial Inc <span>• Detroit, MI</span></div>
+            </div>
+          </div>
+          <ul>
+            <li>Collaborated with enterprise engineering and business systems teams to develop, test, and maintain internal software workflows.</li>
+            <li>Analyzed system requirements, debugged application logic, and contributed to software documentation and quality assurance processes within an agile financial technology environment.</li>
+          </ul>
+        </div>
+
+        <!-- CompTech Services LLC -->
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <div class="company-logo" aria-label="CompTech Services LLC Logo">
+              <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+                <rect x="4" y="4" width="32" height="32" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-width="1.8"></rect>
+                <text x="20" y="24" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11">CTS</text>
+              </svg>
+            </div>
+            <div class="timeline-header-content">
+              <div class="timeline-top">
+                <div class="timeline-date">May 2019 — January 2020</div>
+              </div>
+              <h3>Computer Support Specialist</h3>
+              <div class="timeline-company">CompTech Services LLC <span>• Sterling Heights, MI</span></div>
+            </div>
+          </div>
+          <ul>
+            <li>Executed comprehensive hardware and software diagnostics, <strong>virus and malware removal</strong>, and OS performance remediation for client systems.</li>
+            <li>Performed full-drive <strong>cloning and backup of data</strong> to ensure zero data loss during drive upgrades, migrations, and system recoveries.</li>
+            <li>Configured email clients, resolved <strong>Microsoft Outlook synchronization</strong> issues, and assisted users with local network connectivity and cloud storage setups.</li>
+          </ul>
+        </div>
+
+        <!-- MaxTech Support -->
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <div class="company-logo" aria-label="MaxTech Support Logo">
+              <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+                <rect x="4" y="4" width="32" height="32" rx="8" fill="#0F172A" stroke="#60A5FA" stroke-width="1.8"></rect>
+                <text x="20" y="24" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11">MTS</text>
+              </svg>
+            </div>
+            <div class="timeline-header-content">
+              <div class="timeline-top">
+                <div class="timeline-date">June 2016 — November 2018</div>
+              </div>
+              <h3>Technical Intern</h3>
+              <div class="timeline-company">MaxTech Support <span>• Shelby Township, MI</span></div>
+            </div>
+          </div>
+          <ul>
+            <li>Provided hands-on technical support, PC hardware assembly, operating system installations, and peripheral troubleshooting.</li>
+            <li>Assisted senior technicians with network diagnostics, <strong>Remote Desktop Connection (RDP)</strong> sessions, data backups, and malware cleanup procedures.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="certs-bar">
+        <div class="cert-badge">
+          Certifications
+          <span>Certified SQL Developer (W3Schools) • Adobe Dreamweaver CS6</span>
+        </div>
+        <div class="cert-badge">
+          Networking &amp; Protocols
+          <span>RDP • Samba • FTP • NAT/Ports</span>
+        </div>
+        <div class="cert-badge">
+          Cloud Storage &amp; Mail
+          <span>OneDrive • Google Drive • iCloud • Outlook</span>
+        </div>
+        <div class="cert-badge">
+          Design &amp; Office Suite
+          <span>Photoshop • Illustrator • Dreamweaver • MS Office</span>
+          <div class="cert-mini-logos" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="1.5" y="1.5" width="21" height="21" rx="4.5" fill="#001E36" stroke="#31A8FF" stroke-width="1.8"></rect><text x="12" y="15.5" text-anchor="middle" fill="#31A8FF" font-family="Inter, sans-serif" font-weight="800" font-size="9.5">Ps</text></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="1.5" y="1.5" width="21" height="21" rx="4.5" fill="#330000" stroke="#FF9A00" stroke-width="1.8"></rect><text x="12" y="15.5" text-anchor="middle" fill="#FF9A00" font-family="Inter, sans-serif" font-weight="800" font-size="9.5">Ai</text></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="1.5" y="1.5" width="21" height="21" rx="4.5" fill="#2A0826" stroke="#FF61F6" stroke-width="1.8"></rect><text x="12" y="15.5" text-anchor="middle" fill="#FF61F6" font-family="Inter, sans-serif" font-weight="800" font-size="9">Dw</text></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="1.5" y="1.5" width="21" height="21" rx="4.5" fill="#2A0E0A" stroke="#EA3E23" stroke-width="1.6"></rect><path d="M14.5 5L8.5 7.2V16.6L11.2 15.6V9L14.5 7.9V17.2L8.5 16.6L14.5 19L17.5 18V6L14.5 5Z" fill="#EA3E23"></path></svg>
+          </div>
+        </div>
+        <div class="cert-badge">
+          Core Languages
+          <span>Python • Java • JS • Node • VB • C# • C • SQL</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hobbies & Personal Interests Section -->
+    <section id="hobbies">
+      <div class="section-header">
+        <span class="section-tag">07 // Off the Clock</span>
+        <h2 class="section-title">Hobbies &amp; Personal Interests</h2>
+      </div>
+
+      <div class="hobbies-grid">
+        <!-- Kayaking -->
+        <div class="hobby-card">
+          <div class="hobby-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 18c2-1 4 1 6 0s4 1 6 0 4 1 6 0"></path>
+              <path d="M2 21c2-1 4 1 6 0s4 1 6 0 4 1 6 0"></path>
+              <path d="M5 14h14l2-3H3l2 3z"></path>
+              <line x1="7" y1="5" x2="17" y2="15"></line>
+              <path d="M5.5 3.5l3 3"></path>
+              <path d="M15.5 13.5l3 3"></path>
+            </svg>
+          </div>
+          <h3>Kayaking</h3>
+          <p>
+            Paddling Michigan's rivers and inland lakes—spending time outdoors on calm waterways and exploring scenic shorelines.
+          </p>
+        </div>
+
+        <!-- Cycling -->
+        <div class="hobby-card outdoors">
+          <div class="hobby-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="5.5" cy="17.5" r="3.5"></circle>
+              <circle cx="18.5" cy="17.5" r="3.5"></circle>
+              <path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"></path>
+            </svg>
+          </div>
+          <h3>Cycling</h3>
+          <p>
+            Riding paved rail-trails and backroads for endurance, fresh air, and active weekend exploration.
+          </p>
+        </div>
+
+        <!-- Hiking -->
+        <div class="hobby-card outdoors">
+          <div class="hobby-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m8 3 4 8 5-5 5 15H2L8 3z"></path>
+              <path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19"></path>
+            </svg>
+          </div>
+          <h3>Hiking</h3>
+          <p>
+            Trekking wooded trails, state parks, and nature preserves—disconnecting from screens and enjoying the outdoors.
+          </p>
+        </div>
+
+        <!-- Coding -->
+        <div class="hobby-card">
+          <div class="hobby-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <h3>Coding</h3>
+          <p>
+            Building side projects, experimenting with Unity game mechanics, writing automation scripts, and exploring AI and robotics concepts.
+          </p>
+        </div>
+
+        <!-- Reading Science Fiction Novels -->
+        <div class="hobby-card scifi">
+          <div class="hobby-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </div>
+          <h3>Reading Science Fiction Novels</h3>
+          <p>
+            Diving into speculative worlds, hard sci-fi, and stories exploring artificial intelligence, space exploration, and future technologies.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="border-bottom: none;">
+      <div class="contact-box">
+        <span class="section-tag">08 // Establish Connection</span>
+        <h2>Let's build and support reliable systems.</h2>
+        <p>
+          Whether you need a Computer Science student skilled in web, WinForms, Unity, and graphic design, or an IT specialist experienced in networking, remote support, and data recovery, my inbox is open.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:troyanshane@gmail.com" class="btn btn-primary">troyanshane@gmail.com</a>
+          <a href="./resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            Resume (PDF)
+          </a>
+          <a href="https://github.com/shanetroyan" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>
+            GitHub
+          </a>
+          <a href="https://linkedin.com/in/shane-troyan" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Shane Troyan •
+    <a href="https://github.com/shanetroyan" target="_blank" rel="noopener noreferrer">GitHub</a> •
+    <a href="https://linkedin.com/in/shane-troyan" target="_blank" rel="noopener noreferrer">LinkedIn</a> •
+    <a href="./resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+  </footer>
+
+  <!-- Interactive Project Filtering -->
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        const filter = button.getAttribute('data-filter');
+
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+
+
+</body></html>
